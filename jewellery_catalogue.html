@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3ef">
+<title>Handmade Jewellery Boutique</title>
+<style>
+:root{--bg:#fff7fb;--paper:#fff;--ink:#392832;--muted:#927987;--accent:#d46f9b;--line:#f1d8e5;--soft:#fbe8f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{padding:30px 18px 22px;text-align:center;background:linear-gradient(135deg,#f9dce9,#fff7fb)}
+.brand{font-size:12px;letter-spacing:4px;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(30px,8vw,48px);font-weight:400;margin:12px 0 7px}
+.tagline{font-family:Arial,sans-serif;color:var(--muted);font-size:13px;letter-spacing:1px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px;border-bottom:1px solid var(--line);background:#fff}
+nav button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:30px;font-size:13px;cursor:pointer}
+nav button.active,.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1050px;margin:auto;padding:24px 15px 60px}
+.intro{text-align:center;margin:12px 0 25px}.intro h2{font-weight:400;font-size:25px;margin:0 0 8px}.intro p{font:13px Arial,sans-serif;color:var(--muted);line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative}
+.photo{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--soft);display:block}
+.info{padding:12px}.name{font-size:17px;margin:0 0 6px}.price{font:600 14px Arial,sans-serif;color:var(--accent)}
+.stock{display:inline-block;margin-top:9px;border-radius:20px;padding:5px 9px;font:11px Arial,sans-serif}
+.in{background:#e7f2e9;color:#386b43}.out{background:#f7e6e3;color:#9b5148}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);grid-column:1/-1;font:14px Arial,sans-serif}
+.contact{text-align:center;margin:35px 0 10px;padding:23px 15px;background:#f3e9e3;border-radius:14px}
+.contact h3{font-weight:400;margin:0 0 8px;font-size:22px}.contact p{font:13px Arial,sans-serif;color:var(--muted);line-height:1.6}
+.contact a{display:inline-block;text-decoration:none;margin:5px 3px;padding:11px 17px;border-radius:25px;background:var(--accent);color:#fff;font:13px Arial,sans-serif}
+footer{text-align:center;padding:22px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1px}
+.admin{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:24px}
+.admin h2{font-weight:400;margin:0 0 15px}.field{display:grid;gap:6px;margin:11px 0;font:12px Arial,sans-serif;color:var(--muted)}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:14px Arial,sans-serif;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.admin-list{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.manage-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font:13px Arial,sans-serif}
+.manage-item img{width:48px;height:48px;object-fit:cover;border-radius:7px}.manage-item .grow{flex:1}.manage-item button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px}
+.small{font:11px Arial,sans-serif;color:var(--muted);line-height:1.5}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.info{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brandTop">HANDMADE ACCESSORIES</div>
+  <h1 id="brandName">Sakura handy crafts</h1>
+  <div class="tagline" id="brandTag">Little handmade treasures, made with love ♡</div>
+</header>
+<nav>
+  <button class="active" data-filter="all">All products</button>
+  <button data-filter="Earrings">Earrings</button>
+  <button data-filter="Bracelets">Bracelets</button>
+  <button data-filter="in">In stock</button>
+</nav>
+<main>
+  <section class="admin" id="adminPanel">
+    <h2>Manage your catalogue</h2>
+    <p class="small">Add products, update prices and stock, or remove items. Changes are saved in this browser on this device.</p>
+    <div class="field">Product photo<input id="photo" type="file" accept="image/*"></div>
+    <div class="row">
+      <label class="field">Product name<input id="pname" placeholder="e.g. Pearl flower earrings"></label>
+      <label class="field">Price (Rs.)<input id="price" type="number" min="0" placeholder="450"></label>
+    </div>
+    <div class="row">
+      <label class="field">Category<select id="category"><option>Earrings</option><option>Bracelets</option></select></label>
+      <label class="field">Availability<select id="availability"><option value="in">In stock</option><option value="out">Out of stock</option></select></label>
+    </div>
+    <div class="admin-actions">
+      <button class="btn primary" id="saveProduct">Add product</button>
+      <button class="btn" id="cancelEdit" style="display:none">Cancel edit</button>
+    </div>
+    <div class="admin-list"><strong style="font-weight:400">Your products</strong><div id="manageList"></div></div>
+    <div class="admin-actions">
+      <button class="btn" id="exportData">Export catalogue backup</button>
+      <label class="btn" for="importData">Import backup</label><input id="importData" type="file" accept="application/json" style="display:none">
+    </div>
+    <p class="small">Tip: keep a backup when you make changes. Product photos are stored in this browser, so export a backup before clearing browser data or changing phones.</p>
+  </section>
+
+  <div class="intro"><h2>Our Collection</h2><p>Thoughtfully handmade accessories for your everyday moments.</p></div>
+  <section class="grid" id="products"></section>
+  <section class="contact">
+    <h3>Found something you love?</h3>
+    <p>Take a screenshot of your favourite product and message us on WhatsApp or Instagram to place your order.</p>
+    <a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+    <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+  </section>
+</main>
+<footer>SAKURA HANDY CRAFTS · HANDMADE WITH LOVE ♡</footer>
+<script>
+const KEY='jewellery_catalogue_v1';
+const defaults=[];
+let items=JSON.parse(localStorage.getItem(KEY)||'null')||defaults;
+let filter='all', editing=null, photoData='';
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const shown=items.filter(x=>filter==='all'||(filter==='in'?x.stock==='in':x.category===filter));
+ $('products').innerHTML=shown.length?shown.map(x=>`<article class="card"><img class="photo" src="${x.image}" alt="${esc(x.name)}"><div class="info"><h3 class="name">${esc(x.name)}</h3><div class="price">Rs. ${Number(x.price).toLocaleString('en-IN')}</div><span class="stock ${x.stock==='in'?'in':'out'}">${x.stock==='in'?'In stock':'Out of stock'}</span></div></article>`).join(''):'<div class="empty">No products in this section yet.</div>';
+ $('manageList').innerHTML=items.length?items.map(x=>`<div class="manage-item"><img src="${x.image}"><div class="grow"><strong>${esc(x.name)}</strong><br><span class="small">Rs. ${x.price} · ${x.stock==='in'?'In stock':'Out of stock'}</span></div><button onclick="toggleStock('${x.id}')">${x.stock==='in'?'Mark out':'Mark in'}</button><button onclick="editItem('${x.id}')">Edit</button><button onclick="removeItem('${x.id}')">×</button></div>`).join(''):'<p class="small">No products added yet.</p>';
+}
+function resetForm(){editing=null;photoData='';$('photo').value='';$('pname').value='';$('price').value='';$('category').value='Earrings';$('availability').value='in';$('saveProduct').textContent='Add product';$('cancelEdit').style.display='none'}
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),max=1000,scale=Math.min(1,max/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',.78)};im.src=r.result};r.readAsDataURL(f)});
+$('saveProduct').onclick=()=>{const name=$('pname').value.trim(),price=Number($('price').value);if(!name||!Number.isFinite(price)||price<0){alert('Please enter a product name and valid price.');return}let old=items.find(x=>x.id===editing);let image=photoData||old?.image;if(!image){alert('Please choose a product photo.');return}const obj={id:editing||String(Date.now()),name,price,category:$('category').value,stock:$('availability').value,image};if(editing)items=items.map(x=>x.id===editing?obj:x);else items.unshift(obj);resetForm();persist()};
+$('cancelEdit').onclick=resetForm;
+window.toggleStock=id=>{items=items.map(x=>x.id===id?{...x,stock:x.stock==='in'?'out':'in'}:x);persist()};
+window.removeItem=id=>{if(confirm('Remove this product?')){items=items.filter(x=>x.id!==id);persist()}};
+window.editItem=id=>{const x=items.find(y=>y.id===id);editing=id;photoData='';$('pname').value=x.name;$('price').value=x.price;$('category').value=x.category;$('availability').value=x.stock;$('saveProduct').textContent='Save changes';$('cancelEdit').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'})};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()});
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(items)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jewellery-catalogue-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw Error();items=d;persist();alert('Catalogue imported.')}catch{alert('That backup file could not be read.')}};r.readAsText(f)};
+/* Basic demo admin access. Change this PIN before using; this is not secure authentication. */
+const ADMIN_PIN='2468';
+if(new URLSearchParams(location.search).get('admin')==='1'){
+ const pin=prompt('Enter catalogue admin PIN');
+ if(pin===ADMIN_PIN)$('adminPanel').style.display='block';else alert('Incorrect PIN');
+}
+$('waLink').href='https://wa.me/977XXXXXXXXXX';
+$('igLink').href='https://instagram.com/YOUR_USERNAME';
+render();
+</script>
+</body>
+</html>
